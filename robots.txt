@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /panel.html
+Disallow: /ir/
 
 Sitemap: https://www.iogga.com/sitemap.xml

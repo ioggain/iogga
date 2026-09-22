@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,16 +7,31 @@
 <meta name="robots" content="noindex, nofollow, noarchive" />
 <meta name="theme-color" content="#0b0b10" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%236366f1'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" href="assets/inter-var.woff2" as="font" type="font/woff2" crossorigin />
 <style>
+  /* Inter servida desde iogga.com, igual que el resto del sitio. */
+  @font-face{
+    font-family:"Inter";
+    font-style:normal;
+    font-weight:100 900;
+    font-display:swap;
+    src:url("assets/inter-var.woff2") format("woff2");
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+2248,U+2264-2265;
+  }
+  @font-face{
+    font-family:"Inter Respaldo";
+    src:local("Helvetica Neue"),local("Arial"),local("Liberation Sans"),local("Roboto");
+    size-adjust:107.06%;
+    ascent-override:90.49%;
+    descent-override:22.56%;
+    line-gap-override:0%;
+  }
   :root{
     --primary:#6366f1; --accent:#14b8a6; --amber:#f59e0b;
     --bg:#0b0b10; --panel:#14141c; --panel-2:#1b1b26;
     --line:#2a2a38; --line-2:#3a3a4c;
     --text:#f2f2f7; --muted:#9a9ab0; --muted-2:#6e6e85;
-    --f:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --f:"Inter","Inter Respaldo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f);font-size:15px;

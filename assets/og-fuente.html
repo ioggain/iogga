@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
+<!-- Plantilla con la que se genera assets/og.png (1200x630), la imagen que
+     se ve al compartir el sitio en WhatsApp, Facebook o LinkedIn.
+     Para regenerarla: abrir a 1200x630 y capturar la pantalla completa. -->
+<style>
+  @font-face{
+    font-family:"Inter";font-style:normal;font-weight:100 900;
+    src:url("inter-var.woff2") format("woff2");
+  }
+  *{box-sizing:border-box;margin:0}
+  body{
+    width:1200px;height:630px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:0;
+    background:#fff;
+    background-image:radial-gradient(42% 46% at 50% 26%,rgba(99,102,241,.13),transparent 70%);
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .marca{width:96px;height:96px;border-radius:50%;background:#6366f1;
+    box-shadow:0 22px 60px -18px rgba(99,102,241,.75);margin-bottom:52px}
+  .lema{font-size:27px;font-weight:700;color:#4f46e5;letter-spacing:-.02em;margin-bottom:26px}
+  h1{font-size:68px;font-weight:800;color:#1d1d1f;letter-spacing:-.035em;
+    line-height:1.12;text-align:center;max-width:960px}
+  h1 em{font-style:normal;color:#6366f1}
+  .pie{margin-top:34px;font-size:25px;color:#6e6e73;letter-spacing:-.015em}
+</style>
+</head>
+<body>
+  <div class="marca"></div>
+  <div class="lema">The Apportunity.</div>
+  <h1>Que los mejores momentos<br />no dependan de la <em>suerte.</em></h1>
+  <div class="pie">wz14 — planes, personas y promociones que coinciden</div>
+</body>
+</html>

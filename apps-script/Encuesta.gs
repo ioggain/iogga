@@ -1,5 +1,5 @@
 /**
- * iogga — Estadísticas en vivo de la encuesta de validación
+ * cuuplan — Estadísticas en vivo de la encuesta de validación
  *
  * Lee la hoja de respuestas y devuelve SOLO conteos agregados.
  * Nunca sale un nombre, un correo ni un teléfono: la hoja tiene datos

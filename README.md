@@ -1,6 +1,6 @@
-# iogga — Sitio web oficial
+# cuuplan — Sitio web oficial
 
-**The Apportunity.** Sitio web de iogga: la app donde tus planes cobran vida
+**The Apportunity.** Sitio web de cuuplan: la app donde tus planes cobran vida
 y conectar es más fácil que nunca.
 
 Sitio de **una sola página** (`index.html`), diseño limpio y contemporáneo, alineado con
@@ -9,7 +9,7 @@ Se puede **instalar como app** en el celular (PWA). Hosting **gratis** con GitHu
 
 ---
 
-## 🚀 Publicarlo GRATIS en iogga.com (paso a paso)
+## 🚀 Publicarlo GRATIS en cuuplan.com (paso a paso)
 
 ### 1) Activar GitHub Pages
 1. En GitHub abre el repositorio → pestaña **Settings**.
@@ -19,9 +19,9 @@ Se puede **instalar como app** en el celular (PWA). Hosting **gratis** con GitHu
 5. En 1–2 minutos el sitio está en línea.
 
 ### 2) Conectar el dominio de GoDaddy
-El archivo `CNAME` ya apunta a **iogga.com**. En **GoDaddy → Mis dominios → iogga.com → DNS**:
+El archivo `CNAME` ya apunta a **cuuplan.com**. En **GoDaddy → Mis dominios → cuuplan.com → DNS**:
 
-**Dominio raíz `iogga.com`** — 4 registros **A**:
+**Dominio raíz `cuuplan.com`** — 4 registros **A**:
 ```
 Tipo A · Nombre @ · Valor 185.199.108.153
 Tipo A · Nombre @ · Valor 185.199.109.153
@@ -34,7 +34,7 @@ Tipo A · Nombre @ · Valor 185.199.111.153
 Tipo CNAME · Nombre www · Valor <tu-usuario>.github.io
 ```
 
-Luego GitHub → **Settings → Pages → Custom domain**: escribe `iogga.com`, guarda y activa
+Luego GitHub → **Settings → Pages → Custom domain**: escribe `cuuplan.com`, guarda y activa
 **Enforce HTTPS**. El DNS puede tardar de minutos a 24 h en propagar.
 
 ---
@@ -44,7 +44,7 @@ Ver **[LISTA-DE-ESPERA.md](LISTA-DE-ESPERA.md)** — 4 pasos (10 min, una sola v
 nombre, correo, teléfono y tipo en una Hoja de Google tuya. Gratis y sin límite.
 
 Después puedes consultarlos de dos formas:
-- **`iogga.com/panel.html`** — panel privado con clave: totales, buscador, descarga en CSV y
+- **`cuuplan.com/panel.html`** — panel privado con clave: totales, buscador, descarga en CSV y
   copiar como texto. No está enlazado desde el sitio y lleva `noindex`.
 - **Tu Hoja de Google** — directamente.
 
@@ -53,7 +53,7 @@ Mientras no esté configurada, el formulario abre el correo del visitante como r
 ---
 
 ## 📱 Instalar como app (PWA)
-La sección **Descargar** del sitio explica al visitante cómo poner iogga en la pantalla de inicio:
+La sección **Descargar** del sitio explica al visitante cómo poner cuuplan en la pantalla de inicio:
 - **iPhone (Safari):** Compartir → *Agregar a inicio*.
 - **Android (Chrome):** menú ⋮ → *Instalar app*.
 
@@ -93,7 +93,7 @@ Recomendado: cuadradas, mínimo 400×400 px.
 | `LISTA-DE-ESPERA.md` | Cómo conectar la base de datos de registros |
 | `manifest.webmanifest` · `sw.js` | Hacen la web instalable como app (PWA) |
 | `assets/` | Logo, íconos y fotos de fundadores |
-| `CNAME` | Dominio personalizado (`iogga.com`) |
+| `CNAME` | Dominio personalizado (`cuuplan.com`) |
 | `robots.txt` · `sitemap.xml` | SEO (el panel va excluido) |
 
 ---
@@ -111,22 +111,22 @@ usa **Inspección de URLs → Solicitar indexación** con cada una:
 
 | URL | Qué es |
 |---|---|
-| `https://www.iogga.com/` | Portada |
-| `https://www.iogga.com/encuesta/` | Encuesta en vivo |
-| `https://www.iogga.com/inversion.html` | Inversión |
-| `https://www.iogga.com/privacidad.html` | Aviso de Privacidad |
-| `https://www.iogga.com/terminos.html` | Términos y Condiciones |
+| `https://www.cuuplan.com/` | Portada |
+| `https://www.cuuplan.com/encuesta/` | Encuesta en vivo |
+| `https://www.cuuplan.com/inversion.html` | Inversión |
+| `https://www.cuuplan.com/privacidad.html` | Aviso de Privacidad |
+| `https://www.cuuplan.com/terminos.html` | Términos y Condiciones |
 
 ### ⛔ Páginas que NO deben indexarse
 Llevan `noindex` a propósito. **No las envíes a Google:**
 
-- `https://www.iogga.com/panel.html` — panel privado de registros
-- `https://www.iogga.com/ir/` — puente técnico de redirección
+- `https://www.cuuplan.com/panel.html` — panel privado de registros
+- `https://www.cuuplan.com/ir/` — puente técnico de redirección
 
 > Al agregar una página nueva, súmala también a `sitemap.xml`.
 
 ## 🎨 Notas de marca
-- **iogga** se escribe siempre en **minúscula** (marca registrada: iogga®).
+- **cuuplan** se escribe siempre en **minúscula** (marca registrada: cuuplan®).
 - Colores tomados de la app: `#6366f1` (personas), `#14b8a6` (negocios).
 - El logo funciona como **botón de inicio**: al tocarlo, la página vuelve arriba.
 

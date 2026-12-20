@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Conectando con wz14…</title>
+<title>Conectando con cuuplan…</title>
 <meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#0c1020" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%236366f1'/%3E%3C/svg%3E" />
@@ -52,7 +52,7 @@
 <body>
 <div class="box">
   <div class="mark" aria-hidden="true"></div>
-  <h1>Conectando con wz14…</h1>
+  <h1>Conectando con cuuplan…</h1>
   <p id="msg">Buscando la ruta más rápida</p>
   <div class="barra" aria-hidden="true"><i id="prog"></i></div>
   <p class="paso" id="paso"></p>
@@ -75,9 +75,12 @@
      Agrega aquí la dirección de Netlify en cuanto la tengas.
      ==================================================================== */
   var ESPEJOS = [
-    { url: "https://www.iogga.com/",           nombre: "www.iogga.com",        nota: "Principal" },
-    { url: "https://ioggain.github.io/iogga/", nombre: "ioggain.github.io",    nota: "Espejo" }
-    // { url: "https://iogga.netlify.app/",    nombre: "wz14.netlify.app",    nota: "Espejo rápido" }
+    { url: "https://www.cuuplan.com/",           nombre: "www.cuuplan.com",        nota: "Principal" },
+    // La dirección de GitHub Pages viene del nombre del repositorio y no se
+    // puede cambiar desde aquí. Se conserva porque es el espejo que sí abre
+    // cuando una red bloquea el dominio, pero se muestra con un nombre neutro.
+    { url: "https://ioggain.github.io/iogga/", nombre: "Espejo alterno",       nota: "GitHub" }
+    // { url: "https://cuuplan.netlify.app/",    nombre: "cuuplan.netlify.app",    nota: "Espejo rápido" }
   ];
 
   var LIMITE   = 3000;   // ms máximos de espera por espejo
@@ -103,7 +106,7 @@
     listo = true;
     prog.style.width = "100%";
     msg.textContent = "¡Listo! Entrando…";
-    try { localStorage.setItem("iogga_espejo", JSON.stringify({ url: base, t: Date.now() })); } catch(e){}
+    try { localStorage.setItem("cuuplan_espejo", JSON.stringify({ url: base, t: Date.now() })); } catch(e){}
     location.replace(base + destino);
   }
 
@@ -144,7 +147,7 @@
   function arrancar(){
     /* ¿Ya sabemos cuál funcionó hace poco? Directo para allá. */
     try {
-      var g = JSON.parse(localStorage.getItem("iogga_espejo") || "null");
+      var g = JSON.parse(localStorage.getItem("cuuplan_espejo") || "null");
       if (g && g.url && (Date.now() - g.t) < MEMORIA){
         paso.textContent = "Usando la ruta que funcionó la última vez";
         probar({ url: g.url }).then(function(){ irA(g.url); }).catch(carrera);

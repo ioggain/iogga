@@ -1,7 +1,7 @@
 /**
- * iogga — Lista de espera
- * Recibe los registros de www.iogga.com y los guarda en la Hoja de Google.
- * También los devuelve al panel privado (www.iogga.com/panel.html).
+ * cuuplan — Lista de espera
+ * Recibe los registros de www.cuuplan.com y los guarda en la Hoja de Google.
+ * También los devuelve al panel privado (www.cuuplan.com/panel.html).
  *
  * Publicar: Implementar → Nueva implementación → Aplicación web
  *           Ejecutar como: Yo   ·   Quién tiene acceso: Cualquier persona
@@ -108,7 +108,7 @@ function json_(obj) {
 function probar() {
   var guardado = doPost({ parameter: {
     nombre: 'Registro de prueba',
-    email: 'prueba@iogga.com',
+    email: 'prueba@cuuplan.com',
     telefono: '614 000 0000',
     tipo: 'Usuario',
     origen: 'prueba'

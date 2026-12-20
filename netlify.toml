@@ -1,4 +1,4 @@
-# iogga — configuración para Netlify
+# cuuplan — configuración para Netlify
 # El sitio es estático: no hay build, se publican los archivos tal cual.
 
 [build]

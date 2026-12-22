@@ -22,18 +22,12 @@
 
 **Falta:**
 
-- **HTTPS del reenvío. NO se está arreglando solo.** `http://www.iogga.com`
-  da 301, pero `https://www.iogga.com` **rechaza la conexión** (comprobado el
-  22 de diciembre, varios días después de ponerlo). Aquí decía «se arregla
-  solo»: ya no vale esperar. Hay que entrar a GoDaddy, ver si el certificado
-  del reenvío se emitió, y si lleva días sin emitirse, borrar el reenvío y
-  volver a crearlo.
-  Por qué importa más de lo que parece: Google tiene indexada la versión
-  `https://`, así que Googlebot no puede ver el 301 y sigue mostrando un
-  título viejo de prueba. Y peor, **toda persona que abra un enlace
-  `https://www.iogga.com` guardado o indexado ve un error de conexión**, no
-  una redirección. Pedir reindexación no sirve de nada hasta que esto se
-  arregle.
+- ~~**HTTPS del reenvío.**~~ **RESUELTO el 22 de diciembre.** GoDaddy ya
+  emitió el certificado. Comprobado:
+  `https://www.iogga.com` → **301** → `https://www.cuuplan.com/`, igual que
+  `http://`. Con esto Googlebot ya puede ver la redirección, así que **ya
+  tiene sentido pedir la reindexación y el cambio de dirección** en Search
+  Console. Hasta hoy no servía de nada.
 - ~~**Los enlaces a la app** siguen en `https://iogga.com`.~~ **Hecho el 22 de
   diciembre.** Las 11 apariciones visibles de `iogga.com` en `index.html` y
   `encuesta/index.html` pasaron a `cuuplan.com`: los botones de abrir la app,

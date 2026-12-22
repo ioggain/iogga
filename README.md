@@ -111,17 +111,17 @@ usa **Inspección de URLs → Solicitar indexación** con cada una:
 
 | URL | Qué es |
 |---|---|
-| `https://www.iogga.com/` | Portada |
-| `https://www.iogga.com/encuesta/` | Encuesta en vivo |
-| `https://www.iogga.com/inversion.html` | Inversión |
-| `https://www.iogga.com/privacidad.html` | Aviso de Privacidad |
-| `https://www.iogga.com/terminos.html` | Términos y Condiciones |
+| `https://www.cuuplan.com/` | Portada |
+| `https://www.cuuplan.com/encuesta/` | Encuesta en vivo |
+| `https://www.cuuplan.com/inversion.html` | Inversión |
+| `https://www.cuuplan.com/privacidad.html` | Aviso de Privacidad |
+| `https://www.cuuplan.com/terminos.html` | Términos y Condiciones |
 
 ### ⛔ Páginas que NO deben indexarse
 Llevan `noindex` a propósito. **No las envíes a Google:**
 
-- `https://www.iogga.com/panel.html` — panel privado de registros
-- `https://www.iogga.com/ir/` — puente técnico de redirección
+- `https://www.cuuplan.com/panel.html` — panel privado de registros
+- `https://www.cuuplan.com/ir/` — puente técnico de redirección
 
 > Al agregar una página nueva, súmala también a `sitemap.xml`.
 

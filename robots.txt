@@ -3,4 +3,4 @@ Allow: /
 Disallow: /panel.html
 Disallow: /ir/
 
-Sitemap: https://www.iogga.com/sitemap.xml
+Sitemap: https://www.cuuplan.com/sitemap.xml

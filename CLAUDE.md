@@ -1,10 +1,10 @@
-# Este repositorio es el SITIO WEB de cuuplan (www.iogga.com)
+# Este repositorio es el SITIO WEB de cuuplan (www.cuuplan.com)
 
 **Aquí NO vive la app.**
 
 | Proyecto | Repositorio | Dirección |
 |---|---|---|
-| **Sitio web de cuuplan** | `ioggain/iogga` ← *estás aquí* | www.iogga.com |
+| **Sitio web de cuuplan** | `ioggain/iogga` ← *estás aquí* | www.cuuplan.com |
 | **App de cuuplan** (PWA) | **`ioggain/iogga-app`** | iogga.com |
 | **EdwCorp** | `ioggain/edwcorp` | — |
 
@@ -20,7 +20,7 @@ que cambiar de una sola pasada:
 
 | Hoy | Debe quedar |
 |---|---|
-| `CNAME` → `www.iogga.com` | `www.cuuplan.com` |
+| `CNAME` → `www.cuuplan.com` | `www.cuuplan.com` |
 | canonical, `og:url`, `sitemap.xml`, `robots.txt` | `www.cuuplan.com` |
 | enlaces a la app → `https://iogga.com` | `https://cuuplan.com` |
 | `edward@edwardhh.com` | **`contacto@cuuplan.com`** |

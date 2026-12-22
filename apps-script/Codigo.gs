@@ -1,7 +1,7 @@
 /**
  * cuuplan — Lista de espera
- * Recibe los registros de www.iogga.com y los guarda en la Hoja de Google.
- * También los devuelve al panel privado (www.iogga.com/panel.html).
+ * Recibe los registros de www.cuuplan.com y los guarda en la Hoja de Google.
+ * También los devuelve al panel privado (www.cuuplan.com/panel.html).
  *
  * Publicar: Implementar → Nueva implementación → Aplicación web
  *           Ejecutar como: Yo   ·   Quién tiene acceso: Cualquier persona

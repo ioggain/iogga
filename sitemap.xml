@@ -10,10 +10,9 @@
     <loc>https://www.cuuplan.com/encuesta/</loc>
     <lastmod>2026-09-22</lastmod>
   </url>
-  <url>
-    <loc>https://www.cuuplan.com/inversion.html</loc>
-    <lastmod>2026-09-22</lastmod>
-  </url>
+<!-- inversion.html NO va aquí: lleva `noindex`. Pedirle a Google que la
+     indexe y a la vez decirle que no, es una contradicción que solo
+     confunde. Se comparte por enlace directo. -->
   <url>
     <loc>https://www.cuuplan.com/privacidad.html</loc>
     <lastmod>2026-09-22</lastmod>

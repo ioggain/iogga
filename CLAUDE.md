@@ -34,10 +34,14 @@
   `https://www.iogga.com` guardado o indexado ve un error de conexión**, no
   una redirección. Pedir reindexación no sirve de nada hasta que esto se
   arregle.
-- **Los enlaces a la app** en el sitio siguen en `https://iogga.com`. No
-  moverlos a `cuuplan.com` hasta confirmar que el inicio de sesión funciona
-  desde ese dominio: Firebase Auth tiene una lista de dominios autorizados y
-  hay que ver si `cuuplan.com` está en ella.
+- ~~**Los enlaces a la app** siguen en `https://iogga.com`.~~ **Hecho el 22 de
+  diciembre.** Las 11 apariciones visibles de `iogga.com` en `index.html` y
+  `encuesta/index.html` pasaron a `cuuplan.com`: los botones de abrir la app,
+  las instrucciones de instalación, el dato estructurado de la aplicación y
+  la credencial «Dominio propio». El inicio de sesión desde `cuuplan.com` ya
+  estaba confirmado, el dominio está en la lista de Firebase Auth y
+  `arranque.ts` ya declara `CASA = 'https://cuuplan.com'`.
+  `ioggain.github.io` en `ir/index.html` no se tocó: es el respaldo de Pages.
 - **El correo** sigue en `edward@edwardhh.com`. Debe quedar
   **`contacto@cuuplan.com`**, pero solo cuando ese buzón exista:
   `cuuplan.com` todavía no tiene registros `MX`. Crearlos no toca nada del
@@ -82,5 +86,13 @@ El sitio público: `index.html`, `panel.html`, la lista de espera
 
 Quedaron de antes de separar los proyectos. No estorban, pero sobran:
 
-- `claude/ai-studio-app-features-rlth7p` — la app, ya migrada a `iogga-app`
-- `respaldo/sitio-web-iogga` — copia idéntica a `main`
+- `respaldo/sitio-web-iogga` — **borrada el 22 de diciembre.** Se comprobó
+  antes con `git log origin/main..origin/respaldo/sitio-web-iogga`: no tenía
+  ni un commit que `main` no tuviera.
+
+**`claude/ai-studio-app-features-rlth7p` NO SE BORRA.** Aquí decía que era
+«la app, ya migrada a `iogga-app`». **Es falso.** Tiene 132 commits que
+`main` no tiene, y ninguno de ellos existe en `iogga-app` —ni por
+identificador ni por título: la app se rehízo allá con historial nuevo. Esta
+rama es el único registro que queda de ese desarrollo. Una rama no estorba;
+borrarla no tiene vuelta.

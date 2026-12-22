@@ -67,8 +67,15 @@ nada»; **era falso**.
 `https://iogga.com/img/{huella}` dentro de Firestore. Ese dominio tiene que
 quedarse pagado y redirigiendo para siempre.
 
-**Limpieza pendiente:** regenerar el código de autorización de `cuuplan.com` en
-GoDaddy, y borrar los tokens de la API al terminar la migración.
+**Limpieza pendiente:**
+
+- **El código de autorización de `cuuplan.com` NO se puede regenerar hasta el
+  17 de febrero de 2027.** GoDaddy no lo da en los primeros 60 días de un
+  dominio. Queda anotado para esa fecha; hasta entonces no hay nada que
+  hacer, aunque el código viejo haya quedado en un historial.
+- **Token `cuuplan-dns` de la API de GoDaddy: sigue vivo.** No se revocó;
+  vence solo el 28 de diciembre de 2026. Puede escribir DNS, así que conviene
+  revocarlo a mano en vez de esperar a que caduque.
 
 ## Si te pidieron trabajar en la app
 

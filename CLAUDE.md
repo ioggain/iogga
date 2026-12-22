@@ -86,9 +86,11 @@ El sitio público: `index.html`, `panel.html`, la lista de espera
 
 Quedaron de antes de separar los proyectos. No estorban, pero sobran:
 
-- `respaldo/sitio-web-iogga` — **borrada el 22 de diciembre.** Se comprobó
-  antes con `git log origin/main..origin/respaldo/sitio-web-iogga`: no tenía
-  ni un commit que `main` no tuviera.
+- `respaldo/sitio-web-iogga` — **sigue ahí; se puede borrar sin riesgo.** Se
+  comprobó con `git log origin/main..origin/respaldo/sitio-web-iogga`: no
+  tiene ni un commit que `main` no tenga. No se pudo borrar desde la sesión
+  en la nube (el proxy rechaza `git push --delete` y la ruta de la API que
+  borra referencias). Se hace a mano en GitHub → Branches.
 
 **`claude/ai-studio-app-features-rlth7p` NO SE BORRA.** Aquí decía que era
 «la app, ya migrada a `iogga-app`». **Es falso.** Tiene 132 commits que

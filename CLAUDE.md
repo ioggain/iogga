@@ -22,10 +22,18 @@
 
 **Falta:**
 
-- **HTTPS del reenvío.** `http://www.iogga.com` ya da 301, pero
-  `https://www.iogga.com` rechaza la conexión: GoDaddy no ha emitido su
-  certificado. Se arregla solo; conviene revisarlo porque lo indexado en
-  Google es la versión `https://`.
+- **HTTPS del reenvío. NO se está arreglando solo.** `http://www.iogga.com`
+  da 301, pero `https://www.iogga.com` **rechaza la conexión** (comprobado el
+  22 de diciembre, varios días después de ponerlo). Aquí decía «se arregla
+  solo»: ya no vale esperar. Hay que entrar a GoDaddy, ver si el certificado
+  del reenvío se emitió, y si lleva días sin emitirse, borrar el reenvío y
+  volver a crearlo.
+  Por qué importa más de lo que parece: Google tiene indexada la versión
+  `https://`, así que Googlebot no puede ver el 301 y sigue mostrando un
+  título viejo de prueba. Y peor, **toda persona que abra un enlace
+  `https://www.iogga.com` guardado o indexado ve un error de conexión**, no
+  una redirección. Pedir reindexación no sirve de nada hasta que esto se
+  arregle.
 - **Los enlaces a la app** en el sitio siguen en `https://iogga.com`. No
   moverlos a `cuuplan.com` hasta confirmar que el inicio de sesión funciona
   desde ese dominio: Firebase Auth tiene una lista de dominios autorizados y

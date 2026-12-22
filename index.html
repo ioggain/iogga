@@ -1101,8 +1101,16 @@
     submit.disabled = true; show("", "Enviando…");
     var body = new URLSearchParams({ nombre:nombre, email:email, telefono:tel, tipo:tipo, origen:location.hostname || "local" });
 
+    /* SE LEE LA RESPUESTA ANTES DE DECIR QUE SE GUARDÓ.
+       Antes esto era un .then() vacío: se dispara con CUALQUIER respuesta,
+       incluido un error del servidor o un {ok:false}, así que la página
+       decía "¡Listo!" mientras el registro se perdía. Solo fallaba si se
+       caía la red. Ahora se exige que el script conteste ok:true; si no,
+       se avisa de verdad y la persona tiene a dónde escribir. */
     fetch(WAITLIST_ENDPOINT, { method:"POST", body:body })
-      .then(function(){
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (!j || !j.ok) throw new Error((j && j.error) || "sin confirmación");
         show("ok","¡Listo! Ya estás en la lista. Te avisamos del lanzamiento."); f.reset();
         if (window.gtag) gtag("event", "registro_lista_espera", { tipo: tipo });
       })

@@ -38,8 +38,16 @@
   configuración. Dos no se tocan nunca:
   - `src/lib/calendario.ts` — el UID `@iogga.com` ya está en los calendarios
     de la gente; cambiarlo duplica los eventos en vez de actualizarlos.
-  - `functions/imagenes.js` — `BASE` debe volverse **relativo** (`/img/`), no
-    apuntar a cuuplan.com.
+  - `functions/imagenes.js` — `BASE` se queda como está
+    (`https://iogga.com/img/`). **Aquí decía que debía volverse relativo
+    (`/img/`). Era un error.** El valor guardado se mete tal cual en
+    `og:image` y `twitter:image` (`functions/publico.js:309` y `313`) y en el
+    JSON-LD (`240`), y esas etiquetas exigen URL absoluta: con una ruta
+    relativa se rompe la vista previa de cada foto nueva en WhatsApp,
+    Facebook y Google. Para guardarlas relativas habría que hacer que
+    `publico.js` las vuelva absolutas al armar la página, y eso es otro
+    cambio con su propio riesgo. Tampoco se mueve a cuuplan.com: mezclar
+    dominios deja dos formatos que mantener para siempre.
 
 **No borrar `iogga.com`, nunca.** La app guarda las fotos con la URL absoluta
 `https://iogga.com/img/{huella}` dentro de Firestore. Ese dominio tiene que

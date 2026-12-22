@@ -3,23 +3,23 @@
      Actualiza la fecha de una página cuando cambies su contenido de verdad. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.cuuplan.com/</loc>
+    <loc>https://www.iogga.com/</loc>
     <lastmod>2026-09-22</lastmod>
   </url>
   <url>
-    <loc>https://www.cuuplan.com/encuesta/</loc>
+    <loc>https://www.iogga.com/encuesta/</loc>
     <lastmod>2026-09-22</lastmod>
   </url>
   <url>
-    <loc>https://www.cuuplan.com/inversion.html</loc>
+    <loc>https://www.iogga.com/inversion.html</loc>
     <lastmod>2026-09-22</lastmod>
   </url>
   <url>
-    <loc>https://www.cuuplan.com/privacidad.html</loc>
+    <loc>https://www.iogga.com/privacidad.html</loc>
     <lastmod>2026-09-22</lastmod>
   </url>
   <url>
-    <loc>https://www.cuuplan.com/terminos.html</loc>
+    <loc>https://www.iogga.com/terminos.html</loc>
     <lastmod>2026-09-22</lastmod>
   </url>
 </urlset>

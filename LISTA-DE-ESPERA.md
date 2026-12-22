@@ -1,8 +1,8 @@
 # Base de datos de la lista de espera
 
-Guarda **nombre, correo, teléfono y tipo** de cada persona que se registra en www.cuuplan.com.
+Guarda **nombre, correo, teléfono y tipo** de cada persona que se registra en www.iogga.com.
 Los datos quedan en **tu Hoja de Google**, y además puedes consultarlos y exportarlos desde el
-**panel privado**: `www.cuuplan.com/panel.html`
+**panel privado**: `www.iogga.com/panel.html`
 
 Gratis, sin límite de registros, y los datos son 100% tuyos.
 
@@ -127,7 +127,7 @@ Mándame esa URL por aquí y yo la conecto en los dos archivos.
 ## Cómo consultar los registros
 
 ### Opción A — El panel del sitio
-Entra a **`www.cuuplan.com/panel.html`**, escribe tu clave y verás:
+Entra a **`www.iogga.com/panel.html`**, escribe tu clave y verás:
 - Total de registros, cuántos son negocios, cuántos dejaron teléfono, cuántos hoy
 - Tabla con buscador por nombre, correo o teléfono
 - **Descargar CSV** (abre en Excel) y **Copiar como texto**
@@ -146,4 +146,4 @@ cambios* → *Enviar un correo electrónico de inmediato*.
 
 ## Mientras tanto
 Si no está configurado, el formulario abre el correo del visitante con sus datos prellenados
-hacia `edward@cuuplan.com`. Funciona, pero es manual.
+hacia `edward@edwardhh.com`. Funciona, pero es manual.

@@ -1,11 +1,11 @@
-# Este repositorio es el SITIO WEB de cuuplan (www.cuuplan.com)
+# Este repositorio es el SITIO WEB de cuuplan (www.iogga.com)
 
 **Aquí NO vive la app.**
 
 | Proyecto | Repositorio | Dirección |
 |---|---|---|
-| **Sitio web de cuuplan** | `ioggain/iogga` ← *estás aquí* | www.cuuplan.com |
-| **App de cuuplan** (PWA) | **`ioggain/iogga-app`** | cuuplan.com |
+| **Sitio web de cuuplan** | `ioggain/iogga` ← *estás aquí* | www.iogga.com |
+| **App de cuuplan** (PWA) | **`ioggain/iogga-app`** | iogga.com |
 | **EdwCorp** | `ioggain/edwcorp` | — |
 
 ## Si te pidieron trabajar en la app

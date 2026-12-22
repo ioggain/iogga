@@ -55,28 +55,13 @@
     cambio con su propio riesgo. Tampoco se mueve a cuuplan.com: mezclar
     dominios deja dos formatos que mantener para siempre.
 
-## El presupuesto de Google Cloud SÍ puede apagar la app
-
-La caída del 3 al 22 de diciembre —19 días sin fotos ni páginas públicas— la
-causó el presupuesto llamado **«iogga»** del proyecto `iogga-b932b`: estaba
-en **MXN 2** y marcado **como límite, no como aviso**. Al tocar el tope,
-Cloud Run Functions se pausó. El 22 de diciembre se subió a **MXN 20 al mes**
-y las 47 funciones volvieron solas.
-
-**Aquí se afirmó dos veces que «un presupuesto de Google Cloud solo avisa y
-no pausa nada». Era falso**, y por esa idea se buscó la causa en el sitio
-equivocado (APIs apagadas, secretos, el contenedor) durante horas. Lo que lo
-demostró fue cambiar el presupuesto y ver volver las funciones.
-
-**Dos cosas que hay que tener claras:**
-
-- **MXN 20 ≈ 1 dólar al mes.** Sigue siendo un tope muy bajo. Si se vuelve a
-  tocar, la app se vuelve a apagar.
-- **Un tope que pausa no es un aviso.** La app estuvo muerta 19 días y nadie
-  se enteró. Si lo que se quiere es *saber* cuánto se gasta, el presupuesto
-  debe quedar como **aviso** (con correo al tocar el 50%, 90% y 100%) y el
-  gasto se controla por otro lado: la limpieza de imágenes en el despliegue y
-  el tope de instancias, que ya están puestos en `iogga-app`.
+**Un apunte que toca al sitio de refilón** (el detalle va en el `CLAUDE.md`
+de `iogga-app`, no aquí): del 3 al 22 de diciembre la app estuvo caída
+porque el presupuesto de Google Cloud estaba en MXN 2 **como límite, no como
+aviso**, y pausó las funciones. Importa aquí solo porque los botones del
+sitio llevan a la app: si la app se apaga, esos botones llevan a algo roto.
+Durante ese diagnóstico se afirmó que «un presupuesto solo avisa y no pausa
+nada»; **era falso**.
 
 **No borrar `iogga.com`, nunca.** La app guarda las fotos con la URL absoluta
 `https://iogga.com/img/{huella}` dentro de Firestore. Ese dominio tiene que

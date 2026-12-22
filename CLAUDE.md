@@ -8,31 +8,45 @@
 | **App de cuuplan** (PWA) | **`ioggain/iogga-app`** | iogga.com |
 | **EdwCorp** | `ioggain/edwcorp` | — |
 
-## Migración a cuuplan: lo que falta
+## Migración a cuuplan: dónde va
 
-El **nombre** ya está en todo el sitio. Las **direcciones** siguen siendo las
-de hoy, a propósito: GitHub Pages sirve un solo dominio personalizado, así que
-cambiar el `CNAME` antes de que exista el DNS de cuuplan.com dejaría las dos
-direcciones caídas.
+**Ya hecho y verificado en vivo:**
 
-Cuando `cuuplan.com` ya apunte a GitHub Pages y Firebase tenga el dominio, hay
-que cambiar de una sola pasada:
-
-| Hoy | Debe quedar |
+| | |
 |---|---|
-| `CNAME` → `www.cuuplan.com` | `www.cuuplan.com` |
-| canonical, `og:url`, `sitemap.xml`, `robots.txt` | `www.cuuplan.com` |
-| enlaces a la app → `https://iogga.com` | `https://cuuplan.com` |
-| `edward@edwardhh.com` | **`contacto@cuuplan.com`** |
+| `www.cuuplan.com` | Sirve el sitio, con certificado. Las 5 páginas en 200 |
+| `cuuplan.com` | Sirve la app (Firebase ya tenía el dominio) |
+| `iogga.com` | Sigue sirviendo la app, sin cambios |
+| `www.iogga.com` | Reenvío 301 a `www.cuuplan.com`, puesto en GoDaddy |
+| Correo de Zoho | Intacto: 3 MX, 2 SPF, DKIM y la verificación |
 
-El correo entra **solo cuando ese buzón exista**: uno que rebota es peor que el
-nombre viejo. Crearlo pide registros `MX` en `cuuplan.com`, que son
-independientes de los de `iogga.com` — **no se toca nada del Zoho de
-`ceo@iogga.com`**.
+**Falta:**
 
-No borrar `iogga.com`, nunca: la app guarda las fotos con la URL absoluta
+- **HTTPS del reenvío.** `http://www.iogga.com` ya da 301, pero
+  `https://www.iogga.com` rechaza la conexión: GoDaddy no ha emitido su
+  certificado. Se arregla solo; conviene revisarlo porque lo indexado en
+  Google es la versión `https://`.
+- **Los enlaces a la app** en el sitio siguen en `https://iogga.com`. No
+  moverlos a `cuuplan.com` hasta confirmar que el inicio de sesión funciona
+  desde ese dominio: Firebase Auth tiene una lista de dominios autorizados y
+  hay que ver si `cuuplan.com` está en ella.
+- **El correo** sigue en `edward@edwardhh.com`. Debe quedar
+  **`contacto@cuuplan.com`**, pero solo cuando ese buzón exista:
+  `cuuplan.com` todavía no tiene registros `MX`. Crearlos no toca nada del
+  Zoho de `ceo@iogga.com`, que vive en otro dominio.
+- **La app** (`ioggain/iogga-app`): 79 apariciones de `iogga.com` en código y
+  configuración. Dos no se tocan nunca:
+  - `src/lib/calendario.ts` — el UID `@iogga.com` ya está en los calendarios
+    de la gente; cambiarlo duplica los eventos en vez de actualizarlos.
+  - `functions/imagenes.js` — `BASE` debe volverse **relativo** (`/img/`), no
+    apuntar a cuuplan.com.
+
+**No borrar `iogga.com`, nunca.** La app guarda las fotos con la URL absoluta
 `https://iogga.com/img/{huella}` dentro de Firestore. Ese dominio tiene que
-quedarse redirigiendo para siempre.
+quedarse pagado y redirigiendo para siempre.
+
+**Limpieza pendiente:** regenerar el código de autorización de `cuuplan.com` en
+GoDaddy, y borrar los tokens de la API al terminar la migración.
 
 ## Si te pidieron trabajar en la app
 

@@ -397,6 +397,38 @@
   .badge .bt{font-size:.62rem;opacity:.8}
   .badge .bn{font-size:1.02rem;font-weight:600}
   .badge .soon{position:absolute;top:-9px;right:-8px;background:var(--primary);color:#fff;font-size:.58rem;font-weight:700;padding:.2em .5em;border-radius:980px}
+  /* ---- VIDEO ----------------------------------------------------------
+     Los videos son verticales (9:16), como se grabaron en el teléfono, así
+     que se presentan dentro de un marco con esa forma en vez de estirarlos.
+     NADA se descarga hasta que alguien le da clic: `preload="none"` y una
+     carátula de 27 KB. El de la demo pesa 7 MB; si se cargara solo tiraría
+     el tiempo de carga que tanto costó bajar. */
+  .vshow{padding:clamp(34px,5vw,64px) 0}
+  .vstage{display:flex;flex-direction:column;align-items:center;gap:1rem}
+  .vphone,.vmini{position:relative;aspect-ratio:9/16;overflow:hidden;background:#0b0b10;
+    border:1px solid var(--line-2)}
+  .vphone{width:min(300px,76vw);border-radius:30px;
+    box-shadow:0 30px 60px -26px rgba(0,0,0,.38),0 8px 20px -12px rgba(0,0,0,.18)}
+  .vmini{width:min(224px,58vw);border-radius:22px;margin:0 auto 1.15rem;
+    box-shadow:0 16px 32px -16px rgba(0,0,0,.32)}
+  .vphone video,.vmini video{width:100%;height:100%;object-fit:cover;display:block}
+  /* El botón va ABAJO, no al centro: centrado caía justo sobre la cara del
+     personaje de la carátula y se veía como un error. Abajo se apoya en el
+     degradado oscuro y parece puesto a propósito. Toda la superficie sigue
+     siendo clicable, así que el blanco de tiro no se pierde. */
+  .vplay{position:absolute;inset:0;display:grid;place-items:end center;border:0;cursor:pointer;
+    padding:0 0 clamp(16px,4%,26px);
+    background:linear-gradient(to top,rgba(0,0,0,.52),rgba(0,0,0,0) 38%);transition:background .2s}
+  .vplay:hover,.vplay:focus-visible{background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.08) 38%)}
+  .vplay i{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.95);
+    display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.26);transition:transform .2s}
+  .vmini .vplay i{width:48px;height:48px}
+  .vplay:hover i{transform:scale(1.07)}
+  .vplay svg{width:24px;height:24px;margin-left:3px;fill:var(--ink)}
+  .vmini .vplay svg{width:19px;height:19px}
+  .vcap{color:var(--ink-2);font-size:.95rem;text-align:center;margin:0}
+  @media (prefers-reduced-motion:reduce){.vplay i,.vplay:hover i{transition:none;transform:none}}
+
   .install{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3vw,32px)}
   .install h3{font-size:1.22rem;margin-bottom:1rem}
   .os{display:flex;gap:.55rem;margin-bottom:1.1rem}
@@ -550,6 +582,24 @@
       <span class="pill">Coincidencias en tiempo real</span>
       <span class="pill">Promociones a tu medida</span>
       <span class="pill">Canje con código QR</span>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO · qué es cuuplan -->
+<section class="vshow">
+  <div class="wrap">
+    <div class="vstage reveal">
+      <div class="vphone">
+        <video id="vQueEs" playsinline preload="none" poster="assets/video/poster-que-es.jpg"
+               aria-label="Video: qué es cuuplan y cómo funciona">
+          <source src="assets/video/cuuplan-que-es.mp4" type="video/mp4">
+        </video>
+        <button class="vplay" type="button" data-video="vQueEs" aria-label="Reproducir el video de cuuplan">
+          <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>
+        </button>
+      </div>
+      <p class="vcap">40 segundos · así funciona cuuplan</p>
     </div>
   </div>
 </section>
@@ -870,16 +920,17 @@
         </div>
         <!-- iPhone -->
         <div id="paneIos">
-          <div class="browser ios">
-            <div class="bbar">
-              <span class="url">cuuplan.com</span>
-              <span class="hint" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>
-                </svg>
-              </span>
-            </div>
-            <p class="bcap">Toca este ícono en la barra de Safari</p>
+          <!-- El dibujo fijo que estaba aquí lo sustituye el video: enseña lo mismo
+               pero en movimiento. Los pasos escritos se quedan abajo, para quien
+               no quiera ver un video. -->
+          <div class="vmini">
+            <video id="vIos" playsinline preload="none" poster="assets/video/poster-instalar-iphone.jpg"
+                   aria-label="Video: cómo instalar cuuplan en iPhone">
+              <source src="assets/video/instalar-iphone.mp4" type="video/mp4">
+            </video>
+            <button class="vplay" type="button" data-video="vIos" aria-label="Ver cómo instalarla en iPhone">
+              <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>
+            </button>
           </div>
           <ol class="os-steps">
             <li><span>Abre <b>cuuplan.com</b> en <b>Safari</b>.</span></li>
@@ -891,14 +942,14 @@
 
         <!-- Android -->
         <div id="paneAndroid" hidden>
-          <div class="browser android">
-            <div class="bbar">
-              <span class="url">cuuplan.com</span>
-              <span class="hint" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
-              </span>
-            </div>
-            <p class="bcap">Toca los 3 puntos en la barra de Chrome</p>
+          <div class="vmini">
+            <video id="vAndroid" playsinline preload="none" poster="assets/video/poster-instalar-android.jpg"
+                   aria-label="Video: cómo instalar cuuplan en Android">
+              <source src="assets/video/instalar-android.mp4" type="video/mp4">
+            </video>
+            <button class="vplay" type="button" data-video="vAndroid" aria-label="Ver cómo instalarla en Android">
+              <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>
+            </button>
           </div>
           <ol class="os-steps">
             <li><span>Abre <b>cuuplan.com</b> en <b>Chrome</b>.</span></li>
@@ -1117,6 +1168,30 @@
       .catch(function(){ show("err","No pudimos guardarlo. Escríbenos por WhatsApp y te anotamos."); })
       .finally(function(){ submit.disabled = false; });
   });
+
+  /* VIDEOS — el botón de play.
+     El video no trae `controls` de entrada: así se ve la carátula limpia, con
+     el botón redondo encima. Al primer clic se le ponen los controles, se
+     reproduce y el botón desaparece. Si uno empieza, los demás se pausan: no
+     tiene sentido oír dos a la vez. Nada se descarga antes de ese clic. */
+  (function(){
+    var videos = [].slice.call(document.querySelectorAll(".vphone video, .vmini video"));
+    [].forEach.call(document.querySelectorAll(".vplay"), function(boton){
+      boton.addEventListener("click", function(){
+        var v = document.getElementById(boton.getAttribute("data-video"));
+        if (!v) return;
+        videos.forEach(function(otro){ if (otro !== v) otro.pause(); });
+        v.controls = true;
+        boton.remove();
+        var p = v.play();
+        /* Si el navegador se niega a reproducir, se devuelven los controles
+           para que la persona lo intente a mano, en vez de dejarla con una
+           imagen fija y sin explicación. */
+        if (p && p.catch) p.catch(function(){ v.controls = true; });
+        if (window.gtag) gtag("event", "ver_video", { video: v.id });
+      });
+    });
+  })();
 
   /* Datos de la encuesta en vivo — misma fuente que /encuesta/.
      Si no está configurado, se quedan los números del último corte. */

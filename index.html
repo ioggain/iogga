@@ -628,9 +628,9 @@
 <main>
 <!-- HERO -->
 <section class="hero" id="hero">
-  <!-- El <video> va SIN `src`: el guion del final se lo pone, y solo en
-       pantallas grandes y cuando el teléfono no pide ahorrar datos. Así en
-       celular nunca se descargan los 881 KB. -->
+  <!-- El <video> va SIN `src`: el guion del final elige cuál poner, la
+       versión de escritorio o la ligera de celular, y no pone ninguna si el
+       teléfono pide ahorrar datos. -->
   <video class="hero-video" id="videoPortada" muted loop playsinline autoplay
          preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="wrap">
@@ -1233,22 +1233,24 @@
       .finally(function(){ submit.disabled = false; });
   });
 
-  /* EL VIDEO DE PORTADA, SOLO DONDE TIENE SENTIDO.
-     Pesa 881 KB. En un celular con datos eso es un robo por un fondo
-     bonito, y además la foto animada ya se ve bien. Así que solo se carga
-     cuando se cumplen las tres: pantalla ancha, el sistema no pide reducir
-     movimiento, y el navegador no está en modo ahorro de datos.
-     Si el navegador se niega a reproducir, el video se quita y abajo queda
-     la foto: nunca un rectángulo negro. */
+  /* EL VIDEO DE PORTADA, TAMBIÉN EN EL CELULAR.
+     Antes solo cargaba en pantallas de 900 px o más, para no gastarle datos
+     a nadie. Fue un error: la mayoría entra desde el teléfono y se perdían
+     justo la pieza que vale. Ahora el celular recibe su propia versión,
+     recortada en vertical y de 316 KB en vez de 881.
+     Se respetan las dos razones de peso para no cargarlo: que el sistema
+     pida reducir movimiento, o que el navegador esté en modo ahorro de
+     datos. Si el navegador se niega a reproducir, el video se quita y
+     abajo queda la foto: nunca un rectángulo negro. */
   (function(){
     var v = document.getElementById("videoPortada");
     if (!v) return;
-    var anchoSuficiente = window.matchMedia("(min-width:900px)").matches;
     var quiereQuieto   = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
     var ahorrandoDatos = (navigator.connection && navigator.connection.saveData) === true;
-    if (!anchoSuficiente || quiereQuieto || ahorrandoDatos){ v.remove(); return; }
+    if (quiereQuieto || ahorrandoDatos){ v.remove(); return; }
 
-    v.src = "assets/video/header.mp4";
+    var grande = window.matchMedia("(min-width:760px)").matches;
+    v.src = grande ? "assets/video/header.mp4" : "assets/video/header-movil.mp4";
     v.addEventListener("canplay", function(){ v.classList.add("puesto"); }, { once:true });
     v.addEventListener("error", function(){ v.remove(); }, { once:true });
     var p = v.play();

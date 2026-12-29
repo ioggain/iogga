@@ -203,17 +203,35 @@
   .sec-intro .lead{margin-top:1rem}
 
   /* HERO */
-  .hero{padding:clamp(64px,9vw,110px) 0 clamp(56px,7vw,88px);text-align:center}
-  .hero h1{max-width:15ch;margin:0 auto}
-  .hero .lead{max-width:42ch;margin:1.4rem auto 0}
+  /* ---- PORTADA CON FOTOGRAFÍA -------------------------------------------
+     La foto va de borde a borde y el texto encima, en blanco. Dos cuidados:
+     1) EL VELO. Sobre una foto, el texto blanco puede caer encima de una
+        zona clara y volverse ilegible. El degradado oscuro de abajo
+        garantiza el contraste pase lo que pase en la imagen.
+     2) EL PESO. La foto es WebP: 64 KB en escritorio y 29 KB en móvil,
+        contra 1.3 MB del original. El celular nunca baja la grande. */
+  .hero{position:relative;padding:clamp(96px,14vw,168px) 0 clamp(72px,9vw,108px);
+    text-align:center;color:#fff;isolation:isolate;overflow:hidden;
+    background:#141225 url("assets/fondos/hero-movil.webp") center/cover no-repeat}
+  @media (min-width:700px){.hero{background-image:url("assets/fondos/hero.webp")}}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(to bottom,rgba(10,8,24,.62),rgba(10,8,24,.46) 42%,rgba(10,8,24,.80))}
+  .hero h1{max-width:15ch;margin:0 auto;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+  .hero h1 .pri{color:#c7c4ff}
+  .hero .eyebrow{color:#c7c4ff}
+  .hero .lead{max-width:42ch;margin:1.4rem auto 0;color:rgba(255,255,255,.93)}
   .hero-cta{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:center;align-items:center;margin-top:2.1rem}
-  .hero-note{margin-top:1.1rem;font-size:.86rem;color:var(--ink-3)}
+  .hero .tlink{color:#fff}
+  .hero-note{margin-top:1.1rem;font-size:.86rem;color:rgba(255,255,255,.82)}
   .hero-mark{width:74px;height:74px;margin:0 auto 1.8rem;border-radius:50%;background:var(--primary);
     box-shadow:0 16px 40px -16px rgba(99,102,241,.75)}
 
   /* pill row */
   .pills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:2.6rem}
   .pill{background:var(--bg-2);border:1px solid var(--line);border-radius:980px;padding:.5em 1.1em;font-size:.92rem;color:var(--ink-2)}
+  /* Sobre la foto las pastillas van en vidrio, no en gris claro. */
+  .hero .pill{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.26);
+    color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
   /* quotes */
   .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,46px)}

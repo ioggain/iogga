@@ -19,7 +19,7 @@ var MEDICION = {
 
   /* Microsoft Clarity — 10 caracteres, se ve como abc123xyz0
      clarity.microsoft.com > tu proyecto > Settings > Overview */
-  clarity: "",
+  clarity: "100f3ex7x6t",
 
   /* Meta Pixel (Facebook e Instagram) — 15 o 16 digitos
      business.facebook.com > Administrador de eventos > Conjuntos de datos */

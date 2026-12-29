@@ -231,6 +231,15 @@
     to  {transform:scale(1.14) translate3d(1.4%,-.6%,0)}}
   /* Quien pidió menos movimiento en su sistema ve la foto quieta. */
   @media (prefers-reduced-motion:reduce){.hero::before{animation:none;transform:scale(1.02)}}
+  /* EL VIDEO DE PORTADA.
+     Va encima de la foto, que queda de respaldo: si el video no carga o el
+     navegador no lo deja arrancar, abajo sigue la foto animada y no se ve
+     un hueco negro. Entra con una transición para que no aparezca de golpe.
+     Solo se carga en pantallas grandes: el celular se queda con la foto de
+     29 KB en vez de bajarse 881 KB (ver el guion al final del archivo). */
+  .hero-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;
+    object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+  .hero-video.puesto{opacity:1}
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;
     background:linear-gradient(to bottom,rgba(10,8,24,.62),rgba(10,8,24,.46) 42%,rgba(10,8,24,.80))}
   .hero h1{max-width:15ch;margin:0 auto;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
@@ -612,6 +621,11 @@
 <main>
 <!-- HERO -->
 <section class="hero" id="hero">
+  <!-- El <video> va SIN `src`: el guion del final se lo pone, y solo en
+       pantallas grandes y cuando el teléfono no pide ahorrar datos. Así en
+       celular nunca se descargan los 881 KB. -->
+  <video class="hero-video" id="videoPortada" muted loop playsinline autoplay
+         preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="wrap">
     <div class="hero-mark" aria-hidden="true"></div>
     <p class="eyebrow">The Apportunity.</p>
@@ -1213,6 +1227,28 @@
       .catch(function(){ show("err","No pudimos guardarlo. Escríbenos por WhatsApp y te anotamos."); })
       .finally(function(){ submit.disabled = false; });
   });
+
+  /* EL VIDEO DE PORTADA, SOLO DONDE TIENE SENTIDO.
+     Pesa 881 KB. En un celular con datos eso es un robo por un fondo
+     bonito, y además la foto animada ya se ve bien. Así que solo se carga
+     cuando se cumplen las tres: pantalla ancha, el sistema no pide reducir
+     movimiento, y el navegador no está en modo ahorro de datos.
+     Si el navegador se niega a reproducir, el video se quita y abajo queda
+     la foto: nunca un rectángulo negro. */
+  (function(){
+    var v = document.getElementById("videoPortada");
+    if (!v) return;
+    var anchoSuficiente = window.matchMedia("(min-width:900px)").matches;
+    var quiereQuieto   = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    var ahorrandoDatos = (navigator.connection && navigator.connection.saveData) === true;
+    if (!anchoSuficiente || quiereQuieto || ahorrandoDatos){ v.remove(); return; }
+
+    v.src = "assets/video/header.mp4";
+    v.addEventListener("canplay", function(){ v.classList.add("puesto"); }, { once:true });
+    v.addEventListener("error", function(){ v.remove(); }, { once:true });
+    var p = v.play();
+    if (p && p.catch) p.catch(function(){ v.remove(); });
+  })();
 
   /* VIDEOS — el botón de play.
      El video no trae `controls` de entrada: así se ve la carátula limpia, con

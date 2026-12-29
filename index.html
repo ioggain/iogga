@@ -564,6 +564,88 @@
     });
   })();
 </script>
+
+
+<!-- Clarity, Meta Pixel y LinkedIn Insight Tag: igual que edwcorp.org y
+     edwardhh.com, los tres vacios por defecto. Pegar el identificador
+     real adentro de las comillas para activar uno. Ninguno es secreto:
+     son identificadores publicos visibles en el codigo de cualquier
+     visitante. -->
+<script>
+  var MEDICION = {
+    clarity: "",    // clarity.microsoft.com > tu proyecto > Settings > Overview
+    metaPixel: "",  // business.facebook.com > Administrador de eventos
+    linkedin: ""    // linkedin.com/campaignmanager > Activos > Insight Tag
+  };
+  (function(){
+    "use strict";
+    var hayClarity  = /^[a-z0-9]{6,15}$/i.test(MEDICION.clarity);
+    var hayMeta     = /^[0-9]{10,20}$/.test(MEDICION.metaPixel);
+    var hayLinkedIn = /^[0-9]{5,12}$/.test(MEDICION.linkedin);
+    if (!hayClarity && !hayMeta && !hayLinkedIn) return;
+
+    function cargar(){
+      if (hayClarity){
+        (function(c,l,a,r,i){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          var t=l.createElement(r); t.async=1; t.src="https://www.clarity.ms/tag/"+i;
+          var y=l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", MEDICION.clarity);
+      }
+      if (hayMeta){
+        (function(f,b,e,v,n,t,s){
+          if (f.fbq) return; n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+          if(!f._fbq) f._fbq=n; n.push=n; n.loaded=true; n.version="2.0"; n.queue=[];
+          t=b.createElement(e); t.async=true; t.src=v;
+          s=b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t,s);
+        })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+        fbq("init", MEDICION.metaPixel);
+        fbq("track", "PageView");
+      }
+      if (hayLinkedIn){
+        window._linkedin_partner_id = MEDICION.linkedin;
+        window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+        window._linkedin_data_partner_ids.push(MEDICION.linkedin);
+        window.lintrk = window.lintrk || function(a,b){ (window.lintrk.q = window.lintrk.q || []).push([a,b]); };
+        var s2 = document.createElement("script"); s2.async = true;
+        s2.src = "https://snap.licdn.com/li/js/insight.min.js";
+        document.head.appendChild(s2);
+      }
+    }
+    if (document.readyState === "complete") cargar();
+    else addEventListener("load", cargar, { once: true });
+    ["pointerdown","keydown","touchstart"].forEach(function(ev){
+      addEventListener(ev, cargar, { once: true, passive: true });
+    });
+  })();
+
+  /* Un solo punto de entrada para registrar un evento en todo lo que
+     este activo (GA4 ya configurado arriba, mas los que se activen
+     de MEDICION). Las paginas ya existentes siguen llamando a gtag()
+     directo para registro_lista_espera y ver_video; esto es para lo
+     nuevo. */
+  var EVENTO_META = { whatsapp: "Contact", clic_correo: "Contact", formulario_enviado: "Lead" };
+  function evento(nombre, datos){
+    datos = datos || {};
+    if (window.gtag) gtag("event", nombre, datos);
+    if (window.fbq && EVENTO_META[nombre]) fbq("track", EVENTO_META[nombre], { content_name: nombre });
+    if (window.lintrk && EVENTO_META[nombre]) lintrk("track", {});
+  }
+  window.evento = evento;
+
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest && ev.target.closest("a[href]");
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (/wa\.me|api\.whatsapp\.com/i.test(href)){
+      evento("whatsapp", { desde: location.pathname });
+    } else if (href.indexOf("mailto:") === 0){
+      evento("clic_correo", { desde: location.pathname });
+    } else if (/instagram\.com|facebook\.com|linkedin\.com/i.test(href)){
+      evento("red_social", { red: href.replace(/^https?:\/\/(www\.)?/, "").split("/")[0] });
+    }
+  }, true);
+</script>
 </head>
 <body id="top">
 <a href="#hero" class="skip">Saltar al contenido</a>

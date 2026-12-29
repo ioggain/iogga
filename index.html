@@ -451,6 +451,13 @@
   .badge .bt{font-size:.62rem;opacity:.8}
   .badge .bn{font-size:1.02rem;font-weight:600}
   .badge .soon{position:absolute;top:-9px;right:-8px;background:var(--primary);color:#fff;font-size:.58rem;font-weight:700;padding:.2em .5em;border-radius:980px}
+  /* Fotografía ancha dentro de una sección. Se recorta en panorámica para
+     que no se coma el alto de la página en el celular, que es justo lo que
+     estamos combatiendo. */
+  .foto-ancha{margin:0 0 clamp(26px,4vw,44px);border-radius:var(--r-lg);overflow:hidden;
+    box-shadow:0 24px 50px -28px rgba(0,0,0,.42)}
+  .foto-ancha img{display:block;width:100%;height:clamp(200px,34vw,380px);object-fit:cover}
+
   /* ---- VIDEO ----------------------------------------------------------
      Los videos son verticales (9:16), como se grabaron en el teléfono, así
      que se presentan dentro de un marco con esa forma en vez de estirarlos.
@@ -670,6 +677,18 @@
       <h2>Cada día se pierden momentos<br>que sí podían pasar.</h2>
       <p class="lead">No por falta de ganas. Por falta de coordinación y visibilidad.</p>
     </div>
+    <!-- La imagen dice en un segundo lo que el texto tardaba un párrafo en
+         decir. `loading="lazy"` y `decoding="async"`: no retrasa la portada,
+         se baja cuando la persona va llegando. El ancho y alto van puestos
+         para que el navegador reserve el hueco y nada salte al cargar. -->
+    <figure class="foto-ancha reveal">
+      <picture>
+        <source media="(min-width:760px)" srcset="assets/fondos/problema.webp">
+        <img src="assets/fondos/problema-movil.webp" width="1400" height="788"
+             loading="lazy" decoding="async"
+             alt="Una mujer sola en su sala al anochecer, mirando el teléfono.">
+      </picture>
+    </figure>
     <div class="qgrid">
       <div class="qcol u reveal">
         <span class="tag">Las personas</span>

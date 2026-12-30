@@ -203,40 +203,35 @@
   .sec-intro .lead{margin-top:1rem}
 
   /* HERO */
-  /* ---- PORTADA CON FOTOGRAFÍA -------------------------------------------
-     La foto va de borde a borde y el texto encima, en blanco. Dos cuidados:
-     1) EL VELO. Sobre una foto, el texto blanco puede caer encima de una
-        zona clara y volverse ilegible. El degradado oscuro de abajo
-        garantiza el contraste pase lo que pase en la imagen.
-     2) EL PESO. La foto es WebP: 64 KB en escritorio y 29 KB en móvil,
-        contra 1.3 MB del original. El celular nunca baja la grande. */
+  /* ---- PORTADA CON VIDEO ------------------------------------------------
+     El video va de borde a borde y el texto encima, en blanco. Dos cuidados:
+     1) EL VELO. Sobre una imagen en movimiento, el texto blanco puede caer
+        encima de una zona clara y volverse ilegible. El degradado oscuro de
+        abajo garantiza el contraste pase lo que pase en el cuadro.
+     2) EL PESO. 572 KB en escritorio y 309 KB en móvil, y no se baja hasta
+        que el navegador lo pide. El celular nunca baja el grande. */
   .hero{position:relative;padding:clamp(96px,14vw,168px) 0 clamp(72px,9vw,108px);
     text-align:center;color:#fff;isolation:isolate;overflow:hidden;background:#141225}
-  /* LA FOTO SE MUEVE, MUY DESPACIO.
-     Un barrido panorámico de 40 segundos, ida y vuelta, que nunca corta.
-     A simple vista se lee como un video de portada, pero NO es un video:
-     es la misma foto de 29 KB. Un video de verdad costaría megabytes y hoy
-     no se puede generar (ElevenLabs lo tiene en plan de pago y vidIQ no
-     tiene créditos hasta el 12 de enero).
-     Se anima `transform`, no `background-position`: así lo dibuja la
-     tarjeta gráfica y no consume batería repintando. El 1.08 de escala es
-     el margen que deja mover sin que asomen los bordes. */
+  /* LA FOTO DE RESPALDO, QUIETA.
+     Es EL PRIMER CUADRO EXACTO del video. Se ve en tres casos: mientras el
+     video baja, si el video falla, y si el sistema pide menos movimiento.
+     Antes esta foto tenía una animación de zoom lento que fingía ser video.
+     Se quitó por dos razones: ya hay video de verdad, y al estar la foto
+     ampliada al 1.08 y el video al 1.00, se veía un brinco en el momento
+     en que el video aparecía encima. Sin escala, los dos coinciden al pixel. */
   .hero::before{content:"";position:absolute;inset:0;z-index:-2;
-    background:url("assets/fondos/hero-movil.webp") center/cover no-repeat;
-    transform:scale(1.08);will-change:transform;
-    animation:derivar 40s ease-in-out infinite alternate}
+    background:url("assets/fondos/hero-movil.webp") center/cover no-repeat}
   @media (min-width:700px){.hero::before{background-image:url("assets/fondos/hero.webp")}}
-  @keyframes derivar{
-    from{transform:scale(1.08) translate3d(-1.4%,.6%,0)}
-    to  {transform:scale(1.14) translate3d(1.4%,-.6%,0)}}
-  /* Quien pidió menos movimiento en su sistema ve la foto quieta. */
-  @media (prefers-reduced-motion:reduce){.hero::before{animation:none;transform:scale(1.02)}}
   /* EL VIDEO DE PORTADA.
+     Metraje generado: ella entra al café con el celular, la cámara se
+     desplaza y sus amigas voltean y la saludan. Cuatro segundos en bucle
+     continuo: el final y el principio se empalman con un fundido de 0.35 s,
+     así que el ciclo no da el brinco de un GIF.
      Va encima de la foto, que queda de respaldo: si el video no carga o el
-     navegador no lo deja arrancar, abajo sigue la foto animada y no se ve
-     un hueco negro. Entra con una transición para que no aparezca de golpe.
-     Solo se carga en pantallas grandes: el celular se queda con la foto de
-     29 KB en vez de bajarse 881 KB (ver el guion al final del archivo). */
+     navegador no lo deja arrancar, abajo sigue la foto —su primer cuadro—
+     y no se ve un hueco negro. Entra con una transición para que no
+     aparezca de golpe. Hay dos archivos, horizontal y vertical; el guion
+     del final del archivo elige cuál según el ancho de la pantalla. */
   .hero-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;
     object-fit:cover;opacity:0;transition:opacity 1.2s ease}
   .hero-video.puesto{opacity:1}

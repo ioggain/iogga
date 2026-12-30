@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Write",
+      "Edit",
+      "Bash(git:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(curl:*)",
+      "Bash(python3:*)",
+      "Bash(node:*)",
+      "Bash(bash:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(rm:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(stat:*)",
+      "Bash(file:*)",
+      "Bash(sleep:*)",
+      "mcp__vidIQ__vidiq_daily_credits_claim",
+      "mcp__vidIQ__vidiq_balance",
+      "mcp__vidIQ__vidiq_generation_models_list",
+      "mcp__vidIQ__vidiq_generate_video",
+      "mcp__vidIQ__vidiq_job_poll",
+      "mcp__ElevenLabs__account_get_usage",
+      "mcp__ElevenLabs__creative_generate_image",
+      "mcp__ElevenLabs__creative_get_flow_run_status",
+      "mcp__Claude_Code_Remote__add_repo",
+      "mcp__Claude_Code_Remote__register_repo_root",
+      "mcp__Claude_Code_Remote__list_triggers",
+      "mcp__Claude_Code_Remote__update_trigger"
+    ]
+  }
+}

@@ -79,15 +79,30 @@ quedarse pagado y redirigiendo para siempre.
 
 ## Tarea programada: las escenas de video que faltan
 
-`trig_01TVY8bkvQjBo6BHM5sS1F26` — «cuuplan: escenas de video pendientes».
+`trig_011uHBAVhUUMjAXwmMqoNkaX` — «cuuplan: escenas de video pendientes».
 Corre **todos los días a las 00:17 UTC**, justo después de que vidIQ
-renueva los 20 créditos diarios a medianoche UTC. Cada disparo abre una
-sesión nueva, sin memoria de las anteriores.
+renueva los 20 créditos diarios a medianoche UTC.
+
+**Está atada a una sesión existente, no abre una nueva**
+(`persist_session: true`). Eso es a propósito y fue el segundo intento.
+El primero creaba una sesión nueva en cada disparo, y el servidor avisó
+que **no guardaba ningún conector MCP**: esas sesiones nacían sin las
+herramientas de vidIQ, sin el repositorio y sin el permiso de red, o sea
+incapaces de hacer el trabajo. Arreglarlo a mano exigía que el usuario
+entrara a la página de la tarea a agregar el conector, y hay regla
+estricta de no ponerlo a trabajar. Reanudar una sesión que ya tiene todo
+enchufado evita el problema entero.
+
+**El costo de hacerlo así:** las tareas atadas a una sesión no admiten
+notificaciones, así que **no llega aviso al celular** cuando termina una
+corrida. El resultado se ve en el sitio y en la conversación.
 
 Qué hace: reclama los créditos, y si hay 24 o más genera **una** escena de
-4 segundos con MiniMax H3. Sabe cuál le toca mirando `assets/video/`: si
-falta `escena2.mp4` hace la 2, si falta `escena3.mp4` hace la 3, y si
-están las dos **se desactiva sola**.
+4 segundos con MiniMax H3 (24 créditos). Sabe cuál le toca mirando
+`assets/video/`: si falta `escena2.mp4` hace la 2, si falta `escena3.mp4`
+hace la 3, y si están las dos **se desactiva sola**. Si hay menos de 24
+créditos no gasta nada y espera al día siguiente. Tiene prohibido comprar
+créditos.
 
 - **Escena 2** → la persona en su casa acepta una notificación y se
   levanta corriendo a cambiarse. Va en la sección del problema, en lugar
@@ -99,15 +114,6 @@ están las dos **se desactiva sola**.
 la posición del recorte a píxeles enteros en cada cuadro y, con el zoom
 cambiando al mismo tiempo, produce un temblor visible en las líneas
 rectas. Ya pasó una vez con el video de portada y hubo que rehacerlo.
-
-**Lo que le falta a la tarea para servir de algo:** al crearla, el
-servidor avisó que **no guardó ningún conector MCP**
-(`mcp_connections: []`), así que las sesiones que dispare arrancan **sin
-las herramientas de vidIQ** y no pueden generar nada. Tampoco heredan el
-repositorio. Las dos cosas se arreglan a mano, en la misma página:
-<https://claude.ai/code/routines/trig_01TVY8bkvQjBo6BHM5sS1F26> —
-agregar el conector **vidIQ** y el repositorio **ioggain/iogga**. Mientras
-eso no se haga, la tarea corre y no logra nada.
 
 ## Autorizaciones automáticas
 

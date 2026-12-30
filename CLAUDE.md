@@ -77,6 +77,50 @@ quedarse pagado y redirigiendo para siempre.
   vence solo el 28 de diciembre de 2026. Puede escribir DNS, así que conviene
   revocarlo a mano en vez de esperar a que caduque.
 
+## Tarea programada: las escenas de video que faltan
+
+`trig_01TVY8bkvQjBo6BHM5sS1F26` — «cuuplan: escenas de video pendientes».
+Corre **todos los días a las 00:17 UTC**, justo después de que vidIQ
+renueva los 20 créditos diarios a medianoche UTC. Cada disparo abre una
+sesión nueva, sin memoria de las anteriores.
+
+Qué hace: reclama los créditos, y si hay 24 o más genera **una** escena de
+4 segundos con MiniMax H3. Sabe cuál le toca mirando `assets/video/`: si
+falta `escena2.mp4` hace la 2, si falta `escena3.mp4` hace la 3, y si
+están las dos **se desactiva sola**.
+
+- **Escena 2** → la persona en su casa acepta una notificación y se
+  levanta corriendo a cambiarse. Va en la sección del problema, en lugar
+  de la fotografía `assets/fondos/problema.webp`.
+- **Escena 3** → el dueño del restaurante publica su promoción y levanta
+  la mirada al ver llegar clientes. Va en la sección de Negocios.
+
+**Nunca usar el filtro `zoompan` de ffmpeg** para estos videos. Redondea
+la posición del recorte a píxeles enteros en cada cuadro y, con el zoom
+cambiando al mismo tiempo, produce un temblor visible en las líneas
+rectas. Ya pasó una vez con el video de portada y hubo que rehacerlo.
+
+**Lo que le falta a la tarea para servir de algo:** al crearla, el
+servidor avisó que **no guardó ningún conector MCP**
+(`mcp_connections: []`), así que las sesiones que dispare arrancan **sin
+las herramientas de vidIQ** y no pueden generar nada. Tampoco heredan el
+repositorio. Las dos cosas se arreglan a mano, en la misma página:
+<https://claude.ai/code/routines/trig_01TVY8bkvQjBo6BHM5sS1F26> —
+agregar el conector **vidIQ** y el repositorio **ioggain/iogga**. Mientras
+eso no se haga, la tarea corre y no logra nada.
+
+## Autorizaciones automáticas
+
+`.claude/settings.json` lleva reglas `permissions.allow` para git, ffmpeg,
+curl, los guiones de armado y las herramientas de vidIQ y ElevenLabs. Sin
+ellas, la sesión programada se detendría a pedir permiso con nadie
+enfrente y se quedaría colgada.
+
+No existe un «acepta todo» global en las sesiones de la nube: el modo
+**Auto** se elige a mano en el menú junto al cuadro de texto, y **Bypass
+permissions no se ofrece**. Lo único permanente son estas reglas por
+comando, y solo las lee una sesión que tenga **un** repositorio.
+
 ## Si te pidieron trabajar en la app
 
 **Estás en el repositorio equivocado.** La app —React, Vite, Firebase, la

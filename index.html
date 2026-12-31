@@ -451,7 +451,9 @@
      estamos combatiendo. */
   .foto-ancha{margin:0 0 clamp(26px,4vw,44px);border-radius:var(--r-lg);overflow:hidden;
     box-shadow:0 24px 50px -28px rgba(0,0,0,.42)}
-  .foto-ancha img{display:block;width:100%;height:clamp(200px,34vw,380px);object-fit:cover}
+  .foto-ancha img,
+  .foto-ancha video{display:block;width:100%;height:clamp(200px,34vw,380px);
+    object-fit:cover;background:#0b0b10}
 
   /* ---- VIDEO ----------------------------------------------------------
      Los videos son verticales (9:16), como se grabaron en el teléfono, así
@@ -672,17 +674,21 @@
       <h2>Cada día se pierden momentos<br>que sí podían pasar.</h2>
       <p class="lead">No por falta de ganas. Por falta de coordinación y visibilidad.</p>
     </div>
-    <!-- La imagen dice en un segundo lo que el texto tardaba un párrafo en
-         decir. `loading="lazy"` y `decoding="async"`: no retrasa la portada,
-         se baja cuando la persona va llegando. El ancho y alto van puestos
-         para que el navegador reserve el hueco y nada salte al cargar. -->
+    <!-- Metraje generado, antes era una fotografía fija. Dice en cuatro
+         segundos lo que el texto tardaba un párrafo en decir: el plan que
+         llega cuando ya te habías resignado a quedarte en casa.
+         `preload="none"` y póster: NO se baja un solo byte hasta que el
+         guion del final del archivo le pone el `src`, y eso solo ocurre
+         cuando la sección entra en pantalla. Si no hay JavaScript, si la
+         persona pidió menos movimiento en su sistema, o si trae el ahorro
+         de datos encendido, se queda el póster y el video nunca se
+         descarga. El ancho y alto van puestos para que el navegador
+         reserve el hueco y nada salte al cargar. -->
     <figure class="foto-ancha reveal">
-      <picture>
-        <source media="(min-width:760px)" srcset="assets/fondos/problema.webp">
-        <img src="assets/fondos/problema-movil.webp" width="1400" height="788"
-             loading="lazy" decoding="async"
-             alt="Una mujer sola en su sala al anochecer, mirando el teléfono.">
-      </picture>
+      <video id="vProblema" muted loop playsinline preload="none"
+             width="1280" height="720" aria-hidden="true" tabindex="-1"
+             poster="assets/video/poster-escena2.jpg"
+             data-src="assets/video/escena2.mp4"></video>
     </figure>
     <div class="qgrid">
       <div class="qcol u reveal">
@@ -1169,6 +1175,27 @@
     }, { threshold:.1, rootMargin:"0px 0px -6% 0px" });
     rev.forEach(function(el){ io.observe(el); });
   } else { rev.forEach(function(el){ el.classList.add("in"); }); }
+
+  /* LA ESCENA DEL PROBLEMA.
+     El video no tiene `src` en el HTML: se lo ponemos aquí, y solo cuando
+     la sección entra en pantalla. Así nadie que no llegue hasta ahí paga
+     los 535 KB. Al salir de pantalla se pausa, para no gastar batería
+     reproduciendo algo que no se ve. */
+  (function(){
+    var v = document.getElementById("vProblema");
+    if (!v) return;
+    var ahorrandoDatos = (navigator.connection && navigator.connection.saveData) === true;
+    if (reduce || ahorrandoDatos || !("IntersectionObserver" in window)) return; /* se queda el póster */
+    var ob = new IntersectionObserver(function(en){
+      en.forEach(function(e){
+        if (e.isIntersecting){
+          if (!v.getAttribute("src")) v.setAttribute("src", v.getAttribute("data-src"));
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+        } else if (!v.paused){ v.pause(); }
+      });
+    }, { threshold:.25 });
+    ob.observe(v);
+  })();
 
   /* pestañas iPhone / Android */
   var ti = document.getElementById("tabIos"), ta = document.getElementById("tabAndroid"),

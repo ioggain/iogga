@@ -808,6 +808,18 @@
       <div class="step b reveal"><span class="sn"></span><h3>Ve quién te busca</h3><p>Cuántas personas buscan cada producto, en vivo.</p></div>
     </div>
 
+    <!-- Metraje generado: el desenlace de los tres pasos de arriba. Publica
+         su oferta, levanta la mirada y ya están entrando clientes. Mismo
+         trato que la escena del problema: sale sin `src` y el guion del
+         final se lo pone cuando la sección entra en pantalla, así que no
+         pesa nada para quien no llegue hasta aquí. -->
+    <figure class="foto-ancha reveal" style="margin-top:clamp(26px,4vw,44px)">
+      <video id="vNegocios" muted loop playsinline preload="none"
+             width="1280" height="720" aria-hidden="true" tabindex="-1"
+             poster="assets/video/poster-escena3.jpg"
+             data-src="assets/video/escena3.mp4"></video>
+    </figure>
+
     <!-- Capturas del panel de negocio -->
     <div class="showcase-wrap reveal">
       <div class="showcase biz">
@@ -1176,25 +1188,26 @@
     rev.forEach(function(el){ io.observe(el); });
   } else { rev.forEach(function(el){ el.classList.add("in"); }); }
 
-  /* LA ESCENA DEL PROBLEMA.
-     El video no tiene `src` en el HTML: se lo ponemos aquí, y solo cuando
-     la sección entra en pantalla. Así nadie que no llegue hasta ahí paga
-     los 535 KB. Al salir de pantalla se pausa, para no gastar batería
-     reproduciendo algo que no se ve. */
+  /* LAS ESCENAS DE SECCIÓN (el problema y los negocios).
+     Ninguna tiene `src` en el HTML: se lo ponemos aquí, y solo cuando su
+     sección entra en pantalla. Así quien no baje hasta ahí no paga los
+     535 KB ni los 418 KB. Al salir de pantalla se pausan, para no gastar
+     batería reproduciendo algo que no se ve. */
   (function(){
-    var v = document.getElementById("vProblema");
-    if (!v) return;
+    var vids = [].slice.call(document.querySelectorAll("video[data-src]"));
+    if (!vids.length) return;
     var ahorrandoDatos = (navigator.connection && navigator.connection.saveData) === true;
-    if (reduce || ahorrandoDatos || !("IntersectionObserver" in window)) return; /* se queda el póster */
+    if (reduce || ahorrandoDatos || !("IntersectionObserver" in window)) return; /* se quedan los pósteres */
     var ob = new IntersectionObserver(function(en){
       en.forEach(function(e){
+        var v = e.target;
         if (e.isIntersecting){
           if (!v.getAttribute("src")) v.setAttribute("src", v.getAttribute("data-src"));
           var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
         } else if (!v.paused){ v.pause(); }
       });
     }, { threshold:.25 });
-    ob.observe(v);
+    vids.forEach(function(v){ ob.observe(v); });
   })();
 
   /* pestañas iPhone / Android */

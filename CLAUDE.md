@@ -77,43 +77,43 @@ quedarse pagado y redirigiendo para siempre.
   vence solo el 28 de diciembre de 2026. Puede escribir DNS, así que conviene
   revocarlo a mano en vez de esperar a que caduque.
 
-## Tarea programada: las escenas de video que faltan
+## Los videos del sitio
 
-`trig_011uHBAVhUUMjAXwmMqoNkaX` — «cuuplan: escenas de video pendientes».
-Corre **todos los días a las 00:17 UTC**, justo después de que vidIQ
-renueva los 20 créditos diarios a medianoche UTC.
+**Las tres escenas ya están, y la tarea programada que las hizo quedó
+desactivada** (`trig_011uHBAVhUUMjAXwmMqoNkaX`, enabled=false). Corrió tres
+noches seguidas a las 00:17 UTC, reclamando los 20 créditos diarios de
+vidIQ y gastando 24 por escena. No hay nada pendiente de ella.
 
-**Está atada a una sesión existente, no abre una nueva**
-(`persist_session: true`). Eso es a propósito y fue el segundo intento.
-El primero creaba una sesión nueva en cada disparo, y el servidor avisó
-que **no guardaba ningún conector MCP**: esas sesiones nacían sin las
-herramientas de vidIQ, sin el repositorio y sin el permiso de red, o sea
-incapaces de hacer el trabajo. Arreglarlo a mano exigía que el usuario
-entrara a la página de la tarea a agregar el conector, y hay regla
-estricta de no ponerlo a trabajar. Reanudar una sesión que ya tiene todo
-enchufado evita el problema entero.
+| Dónde | Archivo | Qué se ve |
+|---|---|---|
+| Portada | `header.mp4` / `header-movil.mp4` | Ella entra al café con el celular, la cámara se desplaza y sus amigas la saludan |
+| Sección del problema | `escena2.mp4` | Aburrida en el sofá, le llega la notificación, se levanta corriendo a cambiarse |
+| Sección de Negocios | `escena3.mp4` | El dueño del bistró publica su oferta, levanta la mirada y entran clientes |
 
-**El costo de hacerlo así:** las tareas atadas a una sesión no admiten
-notificaciones, así que **no llega aviso al celular** cuando termina una
-corrida. El resultado se ve en el sitio y en la conversación.
+Todos son metraje generado con MiniMax H3 (vidIQ), no fotografías animadas.
 
-Qué hace: reclama los créditos, y si hay 24 o más genera **una** escena de
-4 segundos con MiniMax H3 (24 créditos). Sabe cuál le toca mirando
-`assets/video/`: si falta `escena2.mp4` hace la 2, si falta `escena3.mp4`
-hace la 3, y si están las dos **se desactiva sola**. Si hay menos de 24
-créditos no gasta nada y espera al día siguiente. Tiene prohibido comprar
-créditos.
+**Dos reglas que costaron caro aprender:**
 
-- **Escena 2** → la persona en su casa acepta una notificación y se
-  levanta corriendo a cambiarse. Va en la sección del problema, en lugar
-  de la fotografía `assets/fondos/problema.webp`.
-- **Escena 3** → el dueño del restaurante publica su promoción y levanta
-  la mirada al ver llegar clientes. Va en la sección de Negocios.
+1. **Nunca usar el filtro `zoompan` de ffmpeg.** Redondea la posición del
+   recorte a píxeles enteros en cada cuadro y, con el zoom cambiando al
+   mismo tiempo, produce un temblor visible en las líneas rectas. La
+   primera portada se hizo así y hubo que rehacerla entera.
+2. **El bucle se empalma, no se corta.** El final se funde con el
+   principio en 0.35 s (split en 3, trim de cola y cabeza, xfade con
+   offset 0, concat con el tramo de en medio). Sin eso, el ciclo da el
+   brinco de un GIF.
 
-**Nunca usar el filtro `zoompan` de ffmpeg** para estos videos. Redondea
-la posición del recorte a píxeles enteros en cada cuadro y, con el zoom
-cambiando al mismo tiempo, produce un temblor visible en las líneas
-rectas. Ya pasó una vez con el video de portada y hubo que rehacerlo.
+Las dos escenas de sección **salen sin `src` en el HTML**. El guion del
+final del archivo recorre `video[data-src]` y se lo pone cuando la sección
+entra en pantalla, y las pausa al salir. Quien no baje hasta ahí no
+descarga nada. Con el ahorro de datos encendido, sin JavaScript o con
+`prefers-reduced-motion`, se quedan los pósteres y los videos no se piden.
+
+**Pendiente, de la app y no del sitio:** las capturas del panel de negocio
+(`assets/biz-ofertas.jpg` y `assets/biz-dash.jpg`) todavía muestran la
+marca **«iogga»** dentro de la interfaz. En una página que ya es cuuplan,
+eso se nota. Arreglarlo pide capturas nuevas de la app, así que el trabajo
+vive en `ioggain/iogga-app`, no aquí.
 
 ## Autorizaciones automáticas
 

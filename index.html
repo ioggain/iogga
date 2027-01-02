@@ -208,8 +208,10 @@
      1) EL VELO. Sobre una imagen en movimiento, el texto blanco puede caer
         encima de una zona clara y volverse ilegible. El degradado oscuro de
         abajo garantiza el contraste pase lo que pase en el cuadro.
-     2) EL PESO. 572 KB en escritorio y 309 KB en móvil, y no se baja hasta
-        que el navegador lo pide. El celular nunca baja el grande. */
+     2) EL PESO. 956 KB en escritorio y 502 KB en móvil para los 12
+        segundos, comprimido fuerte a propósito: va debajo de un degradado
+        oscuro y de texto, así que el detalle fino no se aprecia. El
+        celular nunca baja el grande. */
   .hero{position:relative;padding:clamp(96px,14vw,168px) 0 clamp(72px,9vw,108px);
     text-align:center;color:#fff;isolation:isolate;overflow:hidden;background:#141225}
   /* LA FOTO DE RESPALDO, QUIETA.
@@ -223,9 +225,11 @@
     background:url("assets/fondos/hero-movil.webp") center/cover no-repeat}
   @media (min-width:700px){.hero::before{background-image:url("assets/fondos/hero.webp")}}
   /* EL VIDEO DE PORTADA.
-     Metraje generado: ella entra al café con el celular, la cámara se
-     desplaza y sus amigas voltean y la saludan. Cuatro segundos en bucle
-     continuo: el final y el principio se empalman con un fundido de 0.35 s,
+     Metraje generado, las tres escenas seguidas: ella aburrida en casa
+     recibe la notificación y sale corriendo; llega al café y sus amigas
+     la saludan; el dueño del negocio publica su oferta y ve entrar
+     clientes. 12 segundos en bucle continuo: entre escenas hay fundidos
+     de 0.4 s, y el final se empalma con el principio con otro de 0.4 s,
      así que el ciclo no da el brinco de un GIF.
      Va encima de la foto, que queda de respaldo: si el video no carga o el
      navegador no lo deja arrancar, abajo sigue la foto —su primer cuadro—

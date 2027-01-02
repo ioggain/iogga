@@ -239,6 +239,23 @@
   .hero-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;
     object-fit:cover;opacity:0;transition:opacity 1.2s ease}
   .hero-video.puesto{opacity:1}
+  /* BOTÓN DE RESPALDO.
+     Aparece SOLO si el video no pudo arrancar por su cuenta. Pasa más de
+     lo que parece: el modo de bajo consumo de iOS bloquea TODA
+     reproducción automática, y lo mismo ocurre con el ahorro de datos o
+     con quien pidió menos movimiento en su sistema. Antes, en esos tres
+     casos el video simplemente se borraba y la persona se quedaba con
+     una foto fija, sin saber que había un video ni cómo verlo. */
+  .ver-video{position:absolute;top:14px;right:14px;z-index:3;display:none;
+    align-items:center;gap:.45rem;padding:.52rem .9rem .52rem .68rem;
+    border:1px solid rgba(255,255,255,.42);border-radius:999px;
+    background:rgba(10,8,24,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    color:#fff;font-family:inherit;font-size:.88rem;font-weight:500;cursor:pointer}
+  .ver-video.se-ve{display:inline-flex}
+  .ver-video:hover{background:rgba(10,8,24,.82)}
+  .ver-video:focus-visible{outline:3px solid rgba(199,196,255,.7);outline-offset:2px}
+  .ver-video svg{width:15px;height:15px;fill:currentColor}
+  .foto-ancha{position:relative}
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;
     background:linear-gradient(to bottom,rgba(10,8,24,.62),rgba(10,8,24,.46) 42%,rgba(10,8,24,.80))}
   .hero h1{max-width:15ch;margin:0 auto;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
@@ -632,6 +649,9 @@
   <!-- El <video> va SIN `src`: el guion del final elige cuál poner, la
        versión de escritorio o la ligera de celular, y no pone ninguna si el
        teléfono pide ahorrar datos. -->
+  <button class="ver-video" type="button" data-ver="videoPortada">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver el video
+      </button>
   <video class="hero-video" id="videoPortada" muted loop playsinline autoplay
          preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="wrap">
@@ -693,6 +713,9 @@
              width="1280" height="720" aria-hidden="true" tabindex="-1"
              poster="assets/video/poster-escena2.jpg"
              data-src="assets/video/escena2.mp4"></video>
+      <button class="ver-video" type="button" data-ver="vProblema">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver el video
+      </button>
     </figure>
     <div class="qgrid">
       <div class="qcol u reveal">
@@ -822,6 +845,9 @@
              width="1280" height="720" aria-hidden="true" tabindex="-1"
              poster="assets/video/poster-escena3.jpg"
              data-src="assets/video/escena3.mp4"></video>
+      <button class="ver-video" type="button" data-ver="vNegocios">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver el video
+      </button>
     </figure>
 
     <!-- Capturas del panel de negocio -->
@@ -1200,15 +1226,33 @@
   (function(){
     var vids = [].slice.call(document.querySelectorAll("video[data-src]"));
     if (!vids.length) return;
-    var ahorrandoDatos = (navigator.connection && navigator.connection.saveData) === true;
-    if (reduce || ahorrandoDatos || !("IntersectionObserver" in window)) return; /* se quedan los pósteres */
+    var ahorro = (navigator.connection && navigator.connection.saveData) === true;
+
+    function boton(v){ return document.querySelector('.ver-video[data-ver="' + v.id + '"]'); }
+    function ofrecer(v){  var b = boton(v); if (b) b.classList.add("se-ve"); }
+    function esconder(v){ var b = boton(v); if (b) b.classList.remove("se-ve"); }
+    function arrancar(v){
+      if (!v.getAttribute("src")){ v.setAttribute("src", v.getAttribute("data-src")); v.load(); }
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function(){ ofrecer(v); });
+    }
+
+    vids.forEach(function(v){
+      var b = boton(v);
+      if (b) b.addEventListener("click", function(){ esconder(v); arrancar(v); });
+      v.addEventListener("playing", function(){ esconder(v); });
+    });
+
+    /* Igual que en la portada: si no puede arrancar solo, se ofrece el
+       botón en vez de dejar un póster mudo. */
+    if (reduce || ahorro || !("IntersectionObserver" in window)){
+      vids.forEach(ofrecer);
+      return;
+    }
     var ob = new IntersectionObserver(function(en){
       en.forEach(function(e){
-        var v = e.target;
-        if (e.isIntersecting){
-          if (!v.getAttribute("src")) v.setAttribute("src", v.getAttribute("data-src"));
-          var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
-        } else if (!v.paused){ v.pause(); }
+        if (e.isIntersecting) arrancar(e.target);
+        else if (!e.target.paused) e.target.pause();
       });
     }, { threshold:.25 });
     vids.forEach(function(v){ ob.observe(v); });
@@ -1272,28 +1316,47 @@
       .finally(function(){ submit.disabled = false; });
   });
 
-  /* EL VIDEO DE PORTADA, TAMBIÉN EN EL CELULAR.
-     Antes solo cargaba en pantallas de 900 px o más, para no gastarle datos
-     a nadie. Fue un error: la mayoría entra desde el teléfono y se perdían
-     justo la pieza que vale. Ahora el celular recibe su propia versión,
-     recortada en vertical y de 316 KB en vez de 881.
-     Se respetan las dos razones de peso para no cargarlo: que el sistema
-     pida reducir movimiento, o que el navegador esté en modo ahorro de
-     datos. Si el navegador se niega a reproducir, el video se quita y
-     abajo queda la foto: nunca un rectángulo negro. */
+  /* EL VIDEO DE PORTADA.
+     REGLA: el video NUNCA se borra por no haber podido arrancar solo.
+     Esa era la falla anterior. Había tres caminos que terminaban en
+     `v.remove()` y dejaban una foto fija sin explicación ni manera de
+     ver el video:
+       1. El navegador rechaza la reproducción automática. El MODO DE
+          BAJO CONSUMO de iOS la rechaza SIEMPRE, y es la causa más común
+          de que en un iPhone no se mueva nada.
+       2. El sistema pide reducir movimiento (Accesibilidad).
+       3. El navegador trae el ahorro de datos encendido.
+     En los tres casos ahora aparece el botón «Ver el video» y decide la
+     persona. En 2 y 3 eso además es lo correcto: no se le impone el
+     movimiento a quien pidió no tenerlo, pero tampoco se le esconde.
+     Solo se borra de verdad si el archivo falla al cargar. */
   (function(){
     var v = document.getElementById("videoPortada");
     if (!v) return;
-    var quiereQuieto   = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-    var ahorrandoDatos = (navigator.connection && navigator.connection.saveData) === true;
-    if (quiereQuieto || ahorrandoDatos){ v.remove(); return; }
+    var btn     = document.querySelector('.ver-video[data-ver="videoPortada"]');
+    var grande  = window.matchMedia("(min-width:760px)").matches;
+    var archivo = grande ? "assets/video/header.mp4" : "assets/video/header-movil.mp4";
+    var quieto  = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    var ahorro  = (navigator.connection && navigator.connection.saveData) === true;
 
-    var grande = window.matchMedia("(min-width:760px)").matches;
-    v.src = grande ? "assets/video/header.mp4" : "assets/video/header-movil.mp4";
-    v.addEventListener("canplay", function(){ v.classList.add("puesto"); }, { once:true });
-    v.addEventListener("error", function(){ v.remove(); }, { once:true });
-    var p = v.play();
-    if (p && p.catch) p.catch(function(){ v.remove(); });
+    function ofrecer(){  if (btn) btn.classList.add("se-ve"); }
+    function esconder(){ if (btn) btn.classList.remove("se-ve"); }
+
+    v.addEventListener("canplay", function(){ v.classList.add("puesto"); });
+    v.addEventListener("playing", function(){ v.classList.add("puesto"); esconder(); });
+    v.addEventListener("error",   function(){ v.remove(); esconder(); }, { once:true });
+
+    function arrancar(){
+      /* `load()` explícito: con preload="none" iOS no tiene nada en el
+         búfer, y sin esto el play() se queda esperando. */
+      if (!v.getAttribute("src")){ v.setAttribute("src", archivo); v.load(); }
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(ofrecer);
+    }
+    if (btn) btn.addEventListener("click", function(){ esconder(); arrancar(); });
+
+    if (quieto || ahorro){ ofrecer(); return; }
+    arrancar();
   })();
 
   /* VIDEOS — el botón de play.
